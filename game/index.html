@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERDANT VALE — Grow the Best Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="bars">
+        <div class="bar-row"><span class="bar-label">🪙 Coins</span><span id="coins-num">20</span>
+          <span class="bar-label">· Score</span><span id="score-num">0</span></div>
+        <div class="bar-row"><span class="bar-label">💧 Can</span>
+          <div class="bar"><div id="can-fill"></div></div><span id="can-num">100</span></div>
+      </div>
+      <div id="calendar-box">
+        <div id="season-label">🌸 Spring</div>
+        <div id="day-label">Day 1 / 16</div>
+        <div id="season-year">Year 1</div>
+        <div class="season-track"><div id="season-fill"></div></div>
+        <div class="day-track"><div id="day-fill"></div></div>
+      </div>
+    </div>
+    <div id="message"></div>
+    <div id="inventory"></div>
+    <div id="toolbar">
+      <div class="tool" id="tool-hoe">🔨 Hoe <span class="key">1</span></div>
+      <div class="tool" id="tool-seeds">🌱 Seeds <span class="key">2</span></div>
+      <div class="tool" id="tool-can">💧 Can <span class="key">3</span></div>
+      <div class="tool" id="tool-harvest">🧺 Harvest <span class="key">4</span></div>
+      <div class="tool" id="seed-chip">🥕 Carrot ×3</div>
+    </div>
+    <div id="hint">WASD move · Click to use tool · 1–4 tools · Q next seed · B shop · P pause · H help · M mute</div>
+  </div>
+
+  <div id="shop-panel" class="panel hidden">
+    <h2>🏪 Seed Shop</h2>
+    <div id="shop-list"></div>
+    <p class="small">Buy seeds, sell harvests. Coins are your score — the richest garden at the end of Year 1 wins.</p>
+    <button id="shop-close">Close (B)</button>
+  </div>
+
+  <div id="help-panel" class="panel hidden">
+    <h2>How to garden</h2>
+    <ul>
+      <li><b>WASD / Arrows</b> — walk the garden. <b>Mouse click</b> — use the selected tool on a bed.</li>
+      <li><b>1 Hoe</b> — till untilled soil, pull weeds. <b>2 Seeds</b> — plant the selected seed (click a seed slot or press Q to change seed).</li>
+      <li><b>3 Watering can</b> — water crops so they grow. The can refills at the pond.</li>
+      <li><b>4 Harvest</b> — pick ripe crops. Sell them at the shed shop (<b>B</b>) for coins.</li>
+      <li>Crops only grow while watered. Each crop loves one season and grows twice as fast in it. Nothing grows in winter.</li>
+      <li>Weeds sprout each dawn on empty tilled beds — pull them or they choke the garden.</li>
+      <li>Year 1 is 16 days: 4 days per season. The game ends after Day 16 with your final score.</li>
+    </ul>
+    <button id="help-close">Close (H)</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <h1>VERDANT VALE</h1>
+    <p class="subtitle">Grow the Best Garden</p>
+    <p class="tagline">Sixteen days. Four seasons. One little garden.<br>
+      Till the soil, plant the seeds, keep them watered — and sell the harvest.</p>
+    <button id="start-btn">▶ &nbsp;Start Gardening</button>
+    <p class="controls-line">WASD move · Click to use tool · 1–4 tools · Q next seed · B shop · P pause · H help</p>
+    <p class="small">Original game · no downloads · runs fully offline</p>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <h1>Paused</h1>
+    <p>The garden waits for you.</p>
+    <button id="resume-btn">Resume (P)</button>
+    <button id="restart-btn2">Restart Run</button>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h1>The year is over…</h1>
+    <p id="final-stats">Year 1 complete</p>
+    <p id="final-score">Final score: 0</p>
+    <button id="restart-btn">↻ &nbsp;Garden Again</button>
+  </div>
+
+  <div id="flash"></div>
+  <div id="test-marker" data-ready="false"></div>
+</div>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/crops.js"></script>
+<script src="src/items.js"></script>
+<script src="src/player.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
